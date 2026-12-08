@@ -1,0 +1,17 @@
+name = "duty-list"
+main = "worker.js"
+compatibility_date = "2025-09-01"
+
+# Сторінка (теку public/ з index.html) Cloudflare роздає безкоштовно
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# Сховище даних: один Durable Object на SQLite (доступний на безкоштовному плані)
+[[durable_objects.bindings]]
+name = "DUTY"
+class_name = "DutyStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["DutyStore"]
